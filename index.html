@@ -29,6 +29,11 @@
       --img-bryce: url("assets/bryce.jpg");
       --img-antelope: url("assets/antelope.jpg");
       --img-horseshoe: url("assets/horseshoe.jpg");
+      --img-angels: url("assets/angels-landing.jpg");
+      --img-narrows: url("assets/narrows.jpg");
+      --img-kanarra: url("assets/kanarra.jpg");
+      --img-valley-fire: url("assets/valley-of-fire.jpg");
+      --img-las-takeoff: url("assets/las-takeoff.jpg");
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -131,7 +136,8 @@
     .day-copy h3 { margin: 7px 0 10px; font: 800 2rem/1 var(--display); text-transform: uppercase; }
     .day-copy ul { margin: 14px 0 0; padding-left: 1.15em; }
     .day-copy li { margin: 5px 0; }
-    .day-image { min-height: 260px; width: 100%; height: 100%; background-size: cover; background-position: center; }
+    .day-image { position: relative; min-height: 260px; width: 100%; height: 100%; background-size: cover; background-position: center; }
+    .day-image::after { content: attr(data-credit); position: absolute; right: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 5px 8px; border-radius: 999px; background: rgba(15,39,45,.76); color: white; font: .52rem/1.25 var(--utility); letter-spacing: .02em; text-align: right; }
     .mini-route { font: .68rem/1.4 var(--utility); text-transform: uppercase; letter-spacing: .07em; color: var(--clay); }
     .placeholder-art { display: grid; place-items: center; padding: 30px; background: linear-gradient(145deg, var(--sky), var(--sand)); color: var(--night); font: 800 2rem/1 var(--display); text-align: center; text-transform: uppercase; }
     .book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -152,6 +158,11 @@
     .image-bryce { background-image: var(--img-bryce); }
     .image-antelope { background-image: var(--img-antelope); }
     .image-horseshoe { background-image: var(--img-horseshoe); }
+    .image-angels { background-image: var(--img-angels); }
+    .image-narrows { background-image: var(--img-narrows); background-position: center 58%; }
+    .image-kanarra { background-image: var(--img-kanarra); background-position: center 74%; }
+    .image-valley-fire { background-image: var(--img-valley-fire); }
+    .image-las-takeoff { background-image: var(--img-las-takeoff); background-position: 58% center; }
     .photo-img { width: 100%; height: 100%; background-size: cover; background-position: center; }
     .photo-grid figcaption { position: absolute; inset: auto 10px 10px; padding: 6px 9px; border-radius: 10px; background: rgba(15,39,45,.72); color: white; font: .58rem/1.3 var(--utility); }
     .footer { padding: 34px 0 54px; border-top: 1px solid var(--line); color: var(--ink-soft); }
@@ -181,7 +192,8 @@
       .date-stamp strong { font-size: 1.75rem; }
       .date-stamp span { font-size: .58rem; }
       .fact { padding: 16px 12px; }
-      .tab-wrap::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 30px; pointer-events: none; background: linear-gradient(90deg, rgba(237,240,234,0), rgba(237,240,234,.98)); }
+      .tabs { gap: 0; }
+      .tab-button { padding: 10px 9px; font-size: .66rem; letter-spacing: .04em; }
       main { padding: 38px 0 62px; }
       .section-head { gap: 18px; }
       .verdict-card { padding: 26px; min-height: auto; }
@@ -320,21 +332,21 @@
       </div>
 
       <div class="timeline">
-        <article class="day"><div class="day-no">Day 1</div><div class="day-card"><div class="day-copy"><div class="mini-route">PDX → LAS → Springdale · Sunday</div><h3>Land, collect, point northeast</h3><ul><li>Take a morning nonstop if pricing is reasonable.</li><li>Pick up a sedan or compact crossover at LAS.</li><li>Allow 3–3.5 hours to Springdale before food and scenic pauses.</li><li>Skip the optional sunset if arrival runs late.</li></ul></div><div class="day-image image-zion" role="img" aria-label="Zion Canyon at sunrise"></div></div></article>
+        <article class="day"><div class="day-no">Day 1</div><div class="day-card"><div class="day-copy"><div class="mini-route">PDX → LAS → Springdale · Sunday</div><h3>Land, collect, point northeast</h3><ul><li>Take a morning nonstop if pricing is reasonable.</li><li>Pick up a sedan or compact crossover at LAS.</li><li>Allow 3–3.5 hours to Springdale before food and scenic pauses.</li><li>Skip the optional sunset if arrival runs late.</li></ul></div><div class="day-image image-zion" role="img" aria-label="Zion Canyon at sunrise" data-credit="au_ears · CC BY-SA 2.0"></div></div></article>
 
-        <article class="day"><div class="day-no">Day 2</div><div class="day-card"><div class="day-copy"><div class="mini-route">Zion Canyon · Monday</div><h3>The vertical day</h3><ul><li>First shuttle into the canyon.</li><li>Angels Landing only with a permit and genuine comfort with exposure.<a class="cite" href="#source-9">9</a></li><li>Default high-value hike: West Rim to Scout Lookout.</li><li>Finish with Pa'rus Trail or a calm Springdale evening.</li></ul></div><div class="placeholder-art">2,000 feet<br>of canyon wall</div></div></article>
+        <article class="day"><div class="day-no">Day 2</div><div class="day-card"><div class="day-copy"><div class="mini-route">Zion Canyon · Monday</div><h3>The vertical day</h3><ul><li>First shuttle into the canyon.</li><li>Angels Landing only with a permit and genuine comfort with exposure.<a class="cite" href="#source-9">9</a></li><li>Default high-value hike: West Rim to Scout Lookout.</li><li>Finish with Pa'rus Trail or a calm Springdale evening.</li></ul></div><div class="day-image image-angels" role="img" aria-label="Angels Landing ridge viewed from Scout Lookout" data-credit="Bearclause · Public domain"></div></div></article>
 
-        <article class="day"><div class="day-no">Day 3</div><div class="day-card"><div class="day-copy"><div class="mini-route">Zion flex · Tuesday</div><h3>Narrows, if the river allows</h3><ul><li>Plan A: Narrows bottom-up with proper footwear if open and safe.</li><li>Plan B: Riverside Walk plus Canyon Overlook/east-Zion scenery.</li><li>Plan C: Observation Point via an open east-side trailhead.</li></ul></div><div class="placeholder-art">Check the flow.<br>Keep a Plan B.</div></div></article>
+        <article class="day"><div class="day-no">Day 3</div><div class="day-card"><div class="day-copy"><div class="mini-route">Zion flex · Tuesday</div><h3>Narrows, if the river allows</h3><ul><li>Plan A: Narrows bottom-up with proper footwear if open and safe.</li><li>Plan B: Riverside Walk plus Canyon Overlook/east-Zion scenery.</li><li>Plan C: Observation Point via an open east-side trailhead.</li></ul></div><div class="day-image image-narrows" role="img" aria-label="A hiker standing in the Virgin River inside the Narrows" data-credit="Jon Sullivan · Public domain"></div></div></article>
 
-        <article class="day"><div class="day-no">Day 4</div><div class="day-card"><div class="day-copy"><div class="mini-route">Zion → Kanarraville → Bryce · Wednesday</div><h3>The wet slot</h3><ul><li>Reserve Kanarra Falls and start early.</li><li>Allow up to four hours for four miles, ankle-to-knee water and the 20-foot ladder.<a class="cite" href="#source-10">10</a></li><li>Carry dry socks and quick-dry layers.</li><li>Drive roughly two hours to Bryce and catch sunset if energy remains.<a class="cite" href="#source-5">5</a></li></ul></div><div class="placeholder-art">Water shoes.<br>Warm layer.</div></div></article>
+        <article class="day"><div class="day-no">Day 4</div><div class="day-card"><div class="day-copy"><div class="mini-route">Zion → Kanarraville → Bryce · Wednesday</div><h3>The wet slot</h3><ul><li>Reserve Kanarra Falls and start early.</li><li>Allow up to four hours for four miles, ankle-to-knee water and the 20-foot ladder.<a class="cite" href="#source-10">10</a></li><li>Carry dry socks and quick-dry layers.</li><li>Drive roughly two hours to Bryce and catch sunset if energy remains.<a class="cite" href="#source-5">5</a></li></ul></div><div class="day-image image-kanarra" role="img" aria-label="Hikers wading through Kanarra Creek's narrow sandstone canyon" data-credit="The Dye Clan · CC BY-SA 3.0"></div></div></article>
 
-        <article class="day"><div class="day-no">Day 5</div><div class="day-card"><div class="day-copy"><div class="mini-route">Bryce → Page · Thursday</div><h3>Hoodoos before breakfast</h3><ul><li>Sunrise at Bryce Point or Inspiration Point.</li><li>Queen's Garden/Navajo Loop only if current trail conditions are good.</li><li>Warm breakfast, then approximately three hours to Page.</li><li>Horseshoe Bend near golden hour; respect the exposed rim.<a class="cite" href="#source-12">12</a></li></ul></div><div class="day-image image-bryce" role="img" aria-label="Bryce Canyon hoodoos from Inspiration Point"></div></div></article>
+        <article class="day"><div class="day-no">Day 5</div><div class="day-card"><div class="day-copy"><div class="mini-route">Bryce → Page · Thursday</div><h3>Hoodoos before breakfast</h3><ul><li>Sunrise at Bryce Point or Inspiration Point.</li><li>Queen's Garden/Navajo Loop only if current trail conditions are good.</li><li>Warm breakfast, then approximately three hours to Page.</li><li>Horseshoe Bend near golden hour; respect the exposed rim.<a class="cite" href="#source-12">12</a></li></ul></div><div class="day-image image-bryce" role="img" aria-label="Bryce Canyon hoodoos from Inspiration Point" data-credit="Pierre André Leclercq · CC BY-SA 4.0"></div></div></article>
 
-        <article class="day"><div class="day-no">Day 6</div><div class="day-card"><div class="day-copy"><div class="mini-route">Page · Friday</div><h3>Inside the sandstone</h3><ul><li>Pre-book an authorized Upper or Lower Antelope Canyon tour.</li><li>Guides are mandatory under Navajo Nation rules; use the official operator list.<a class="cite" href="#source-11">11</a></li><li>Add Lake Powell viewpoints or an easy water stop.</li><li>Keep the second Page night; do not bolt for Las Vegas after the tour.<a class="cite" href="#source-6">6</a></li></ul></div><div class="day-image image-antelope" role="img" aria-label="Curving orange walls inside Antelope Canyon"></div></div></article>
+        <article class="day"><div class="day-no">Day 6</div><div class="day-card"><div class="day-copy"><div class="mini-route">Page · Friday</div><h3>Inside the sandstone</h3><ul><li>Pre-book an authorized Upper or Lower Antelope Canyon tour.</li><li>Guides are mandatory under Navajo Nation rules; use the official operator list.<a class="cite" href="#source-11">11</a></li><li>Add Lake Powell viewpoints or an easy water stop.</li><li>Keep the second Page night; do not bolt for Las Vegas after the tour.<a class="cite" href="#source-6">6</a></li></ul></div><div class="day-image image-antelope" role="img" aria-label="Curving orange walls inside Antelope Canyon" data-credit="Lucas Löffler · Public domain"></div></div></article>
 
-        <article class="day"><div class="day-no">Day 7</div><div class="day-card"><div class="day-copy"><div class="mini-route">Page → Las Vegas · Saturday</div><h3>Close the loop</h3><ul><li>Allow roughly 5–5.5 hours before stops.</li><li>Valley of Fire is optional.</li><li>May 8 precedes its recurring May 15 hot-season trail closures.<a class="cite" href="#source-13">13</a></li><li>Sleep near LAS so the final day stays easy.</li></ul></div><div class="day-image image-horseshoe" role="img" aria-label="Horseshoe Bend and the Colorado River"></div></div></article>
+        <article class="day"><div class="day-no">Day 7</div><div class="day-card"><div class="day-copy"><div class="mini-route">Page → Las Vegas · Saturday</div><h3>Close the loop</h3><ul><li>Allow roughly 5–5.5 hours before stops.</li><li>Valley of Fire is optional.</li><li>May 8 precedes its recurring May 15 hot-season trail closures.<a class="cite" href="#source-13">13</a></li><li>Sleep near LAS so the final day stays easy.</li></ul></div><div class="day-image image-valley-fire" role="img" aria-label="The winding park road through Valley of Fire's red sandstone" data-credit="Gzzz · CC BY 4.0"></div></div></article>
 
-        <article class="day"><div class="day-no">Day 8</div><div class="day-card"><div class="day-copy"><div class="mini-route">LAS → PDX · Sunday</div><h3>Fly home without a death march</h3><ul><li>Return the rental with a fuel receipt and photo record.</li><li>Choose a midday flight if price is close.</li><li>Keep Monday clear if you can.</li></ul></div><div class="placeholder-art">875-mile<br>loop</div></div></article>
+        <article class="day"><div class="day-no">Day 8</div><div class="day-card"><div class="day-copy"><div class="mini-route">LAS → PDX · Sunday</div><h3>Fly home without a death march</h3><ul><li>Return the rental with a fuel receipt and photo record.</li><li>Choose a midday flight if price is close.</li><li>Keep Monday clear if you can.</li></ul></div><div class="day-image image-las-takeoff" role="img" aria-label="A plane lifting away from Las Vegas with the Strip below" data-credit="Ken Lund · CC BY-SA 2.0"></div></div></article>
       </div>
     </section>
 
@@ -374,6 +386,16 @@
         <div id="source-11">[11] <a href="https://navajonationparks.org/guided-tour-operators/antelope-canyon-tour-operators/" target="_blank" rel="noopener noreferrer">Navajo Nation Parks · Authorized Antelope Canyon operators</a></div>
         <div id="source-12">[12] <a href="https://www.nps.gov/glca/planyourvisit/horseshoe-bend.htm" target="_blank" rel="noopener noreferrer">NPS · Horseshoe Bend</a></div>
         <div id="source-13">[13] <a href="https://parks.nv.gov/news/seasonal-trail-closures-at-valley-of-fire-state-park-beginning-wednesday-may-15-2025" target="_blank" rel="noopener noreferrer">Nevada State Parks · Seasonal Valley of Fire trail closures</a></div>
+        <div class="kicker" style="margin-top:18px">Photography</div>
+        <div><a href="https://commons.wikimedia.org/wiki/File:Lower_Zion_Canyon_Sunrise.jpg" target="_blank" rel="noopener noreferrer">Zion · au_ears · CC BY-SA 2.0</a></div>
+        <div><a href="https://commons.wikimedia.org/wiki/File:AngelsLandingRidge.jpg" target="_blank" rel="noopener noreferrer">Angels Landing ridge · Bearclause · Public domain</a></div>
+        <div><a href="https://commons.wikimedia.org/wiki/File:Zion_hiker_the_sweetie_hiking_in_Zion_narrows.jpg" target="_blank" rel="noopener noreferrer">The Narrows · Jon Sullivan · Public domain</a></div>
+        <div><a href="https://commons.wikimedia.org/wiki/File:Kanarra_Canyon,_DyeClan.com_-_panoramio_(4).jpg" target="_blank" rel="noopener noreferrer">Kanarra Canyon · The Dye Clan · CC BY-SA 3.0</a></div>
+        <div><a href="https://commons.wikimedia.org/wiki/File:Bryce_Canyon_View_of_the_Hoodoos_from_Inspiration.jpg" target="_blank" rel="noopener noreferrer">Bryce Canyon · Pierre André Leclercq · CC BY-SA 4.0</a></div>
+        <div><a href="https://commons.wikimedia.org/wiki/File:USA_Antelope-Canyon.jpg" target="_blank" rel="noopener noreferrer">Antelope Canyon · Lucas Löffler · Public domain</a></div>
+        <div><a href="https://commons.wikimedia.org/wiki/File:USA_10187_Horseshoe_Bend_Luca_Galuzzi_2007.jpg" target="_blank" rel="noopener noreferrer">Horseshoe Bend · Luca Galuzzi · CC BY-SA 2.5</a></div>
+        <div><a href="https://commons.wikimedia.org/wiki/File:Road_in_Valley_of_Fire.jpg" target="_blank" rel="noopener noreferrer">Valley of Fire · Gzzz · CC BY 4.0</a></div>
+        <div><a href="https://commons.wikimedia.org/wiki/File:Las_Vegas_Strip_During_Takeoff_from_McCarran_International_Airport,_Las_Vegas,_Nevada_(15704048062).jpg" target="_blank" rel="noopener noreferrer">Las Vegas takeoff · Ken Lund · CC BY-SA 2.0</a></div>
       </div>
     </section>
   </main>
