@@ -411,6 +411,7 @@
     (() => {
       const buttons = [...document.querySelectorAll('[role="tab"]')];
       const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+      const scrollBehavior = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
       const activate = (id, updateHash = true, shouldScroll = true) => {
         buttons.forEach((button) => {
           const selected = button.dataset.tab === id;
@@ -419,9 +420,9 @@
         });
         panels.forEach((panel) => { panel.hidden = panel.id !== id; });
         const selectedButton = buttons.find((button) => button.dataset.tab === id);
-        if (selectedButton && matchMedia('(max-width: 560px)').matches) selectedButton.scrollIntoView({ behavior: shouldScroll ? 'smooth' : 'auto', block: 'nearest', inline: 'center' });
+        if (selectedButton && matchMedia('(max-width: 560px)').matches) selectedButton.scrollIntoView({ behavior: shouldScroll ? scrollBehavior() : 'auto', block: 'nearest', inline: 'center' });
         if (updateHash) history.replaceState(null, '', `#${id}`);
-        if (shouldScroll) window.scrollTo({ top: document.querySelector('.tab-wrap').offsetTop, behavior: 'smooth' });
+        if (shouldScroll) window.scrollTo({ top: document.querySelector('.tab-wrap').offsetTop, behavior: scrollBehavior() });
       };
       buttons.forEach((button, index) => {
         button.addEventListener('click', () => activate(button.dataset.tab));
@@ -442,7 +443,7 @@
           event.preventDefault();
           const target = document.querySelector(link.getAttribute('href'));
           activate('book', false, false);
-          requestAnimationFrame(() => target?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+          requestAnimationFrame(() => target?.scrollIntoView({ behavior: scrollBehavior(), block: 'center' }));
         });
       });
       const initial = location.hash.slice(1);
